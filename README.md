@@ -11,7 +11,7 @@ DAO incident response is usually scattered across chat rooms and private documen
 - Network: GenLayer Studionet
 - Contract: `0xBb95A6646fe1081653e5A8b8931b6f09893a41c7`
 - Deploy transaction: `0xba44ce374e6012a6e0aa969dbf7f00cdc1abbd20d8226160bb1ea5529561222a`
-- Web app: added after production deployment
+- Web app: https://crisis-signal-genlayer.vercel.app
 
 ## Real verified lifecycle
 
