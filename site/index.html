@@ -1,4 +1,473 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Consensus incident command for DAOs"><title>CrisisSignal — Incident Command</title><style>
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600;700&display=swap');
-:root{--acid:#ff5a1f;--amber:#ffbd2e;--ink:#11110f;--paper:#f0eee7;--steel:#c9c6bb;--green:#21d07a}*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font-family:Inter,sans-serif}.shell{min-height:100vh;display:grid;grid-template-rows:58px 1fr}.top{display:grid;grid-template-columns:280px 1fr 220px;border-bottom:1px solid #45443e}.brand{padding:16px 22px;font:19px Archivo Black;letter-spacing:-.04em}.brand i{font-style:normal;color:var(--acid)}.mesh{text-align:center;padding:19px;font:10px IBM Plex Mono;letter-spacing:.15em;color:#aaa89f}.wallet{border:0;border-left:1px solid #45443e;background:var(--acid);color:#111;font-weight:800;cursor:pointer}.grid{display:grid;grid-template-columns:340px minmax(480px,1fr) 390px;min-height:0}.entry,.dossier{padding:25px;border-right:1px solid #45443e}.dossier{border-right:0;border-left:1px solid #45443e;background:#181815}.eyebrow{font:10px IBM Plex Mono;color:var(--acid);letter-spacing:.14em}.entry h1{font:38px/1 Archivo Black;margin:14px 0 25px;text-transform:uppercase}.step{display:flex;align-items:center;gap:10px;border-top:1px solid #45443e;padding:14px 0 8px;font:10px IBM Plex Mono}.step b{display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--acid);border-radius:50%;color:var(--acid)}input,textarea{width:100%;border:1px solid #3a3934;background:#181815;color:#f0eee7;padding:13px;font:13px/1.5 IBM Plex Mono;outline:none;margin-bottom:10px}textarea{min-height:115px;resize:vertical}input:focus,textarea:focus{border-color:var(--acid)}button.action{width:100%;padding:15px;border:0;background:var(--acid);font:700 12px IBM Plex Mono;cursor:pointer;text-transform:uppercase}.secondary{background:transparent!important;color:var(--amber);border:1px solid #5a5334!important;margin-top:8px}.status{min-height:45px;margin-top:12px;font:10px/1.5 IBM Plex Mono;color:var(--amber);white-space:pre-wrap}.command{position:relative;overflow:hidden;background-image:linear-gradient(#292822 1px,transparent 1px),linear-gradient(90deg,#292822 1px,transparent 1px);background-size:48px 48px}.command:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#ff5a1f18,transparent 36%);pointer-events:none}.maphead{display:flex;justify-content:space-between;padding:25px 30px;font:9px IBM Plex Mono;color:#aaa89f}.radar{position:absolute;left:50%;top:44%;width:280px;height:280px;transform:translate(-50%,-50%);border:1px solid #ff5a1f88;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 80px #ff5a1f16}.radar:before,.radar:after{content:"";position:absolute;border:1px solid #ff5a1f55;border-radius:50%}.radar:before{inset:35px}.radar:after{inset:75px}.pulse{width:102px;height:102px;border-radius:50%;display:grid;place-items:center;background:var(--acid);color:#111;text-align:center;font:10px/1.4 IBM Plex Mono;z-index:2;box-shadow:0 0 0 18px #ff5a1f16}.node{position:absolute;padding:9px 12px;border:1px solid #625f55;background:#171714;font:9px IBM Plex Mono}.n1{top:24%;left:18%}.n2{top:22%;right:17%}.n3{bottom:26%;left:19%}.n4{bottom:24%;right:18%}.metrics{position:absolute;bottom:28px;left:30px;right:30px;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #45443e;background:#111}.metric{padding:14px;border-right:1px solid #45443e;font:9px IBM Plex Mono;color:#999}.metric:last-child{border:0}.metric strong{display:block;color:#fff;font-size:23px;margin-top:6px}.dossier h2{font:18px Archivo Black;text-transform:uppercase}.ticket{background:var(--paper);color:#111;padding:24px;margin-top:20px;min-height:355px;position:relative}.ticket:before{content:"";position:absolute;left:0;right:0;top:-7px;height:8px;background:repeating-linear-gradient(90deg,transparent 0 12px,var(--paper) 12px 22px)}.severity{font:48px Archivo Black;color:var(--acid);margin:30px 0 5px}.confidence{font:10px IBM Plex Mono;color:#8c3d22}.row{border-top:1px dashed #aaa;margin-top:20px;padding-top:13px}.row label{display:block;font:9px IBM Plex Mono;color:#777;margin-bottom:7px}.row p{margin:0;font-size:13px;line-height:1.55}.case{font:10px IBM Plex Mono;color:#aaa;margin-top:18px}.tabs{display:flex;gap:6px;margin-top:14px}.tabs button{flex:1;background:#23231f;border:1px solid #45443e;color:#ddd;padding:9px;font:9px IBM Plex Mono;cursor:pointer}@media(max-width:1050px){.grid{grid-template-columns:330px 1fr}.dossier{grid-column:1/-1}.command{min-height:620px}}@media(max-width:700px){.top{grid-template-columns:1fr 130px}.mesh{display:none}.grid{display:block}.command{height:560px}.entry,.dossier{border:0}.radar{width:230px;height:230px}.node{display:none}}
-</style></head><body><div class="shell"><header class="top"><div class="brand">CRISIS<i>/SIGNAL</i></div><div class="mesh">● VALIDATOR MESH · INCIDENT CHANNEL OPEN</div><button class="wallet" id="wallet">CONNECT WALLET</button></header><main class="grid"><section class="entry"><div class="eyebrow">NEW INCIDENT PACKET</div><h1>Sound the alarm.</h1><div class="step"><b>1</b>IDENTIFY INCIDENT</div><input id="incident-id" placeholder="INC-2026-014"><input id="title" placeholder="Incident title"><div class="step"><b>2</b>REPORT OBSERVATIONS</div><textarea id="report" placeholder="What happened, affected systems, scope, timestamps, known impact…"></textarea><button class="action" id="report-btn">Transmit for triage</button><div class="step"><b>3</b>ADD MATERIAL EVIDENCE</div><textarea id="evidence" placeholder="New logs, scope changes, containment results…"></textarea><button class="action secondary" id="evidence-btn">Re-open assessment</button><div class="step"><b>4</b>AUTHORITY RESOLUTION</div><textarea id="resolution" placeholder="Document containment, recovery, and lessons learned…"></textarea><button class="action secondary" id="resolve-btn">Close incident</button><div class="status" id="status">READY / awaiting signed incident packet</div></section><section class="command"><div class="maphead"><span>CONSENSUS COMMAND MAP</span><span id="runbook">RUNBOOK / LOADING</span></div><div class="radar"><div class="pulse"><span id="radar-state">NO ACTIVE<br>INCIDENT</span></div></div><div class="node n1">01 · IMPACT</div><div class="node n2">02 · SCOPE</div><div class="node n3">03 · URGENCY</div><div class="node n4">04 · REVERSIBILITY</div><div class="metrics"><div class="metric">TOTAL INCIDENTS<strong id="total">0</strong></div><div class="metric">CRITICAL ROUNDS<strong id="critical">0</strong></div><div class="metric">RESOLVED<strong id="resolved">0</strong></div></div></section><aside class="dossier"><div class="eyebrow">OUTPUT / LATEST ROUND</div><h2>Incident dossier</h2><div class="ticket"><small id="ticket-id">NO CASE</small><div class="severity" id="severity">STANDBY</div><div class="confidence" id="confidence">0 / 100 CONFIDENCE</div><div class="row"><label>DOMAIN</label><p id="domain">—</p></div><div class="row"><label>IMMEDIATE ACTION</label><p id="action">Awaiting validator triage.</p></div><div class="row"><label>RATIONALE</label><p id="reason">No incident has been submitted.</p></div></div><div class="case" id="case-meta">On-chain lifecycle unavailable</div><div class="tabs"><button id="refresh">REFRESH CHAIN</button><button id="copy">COPY CONTRACT</button></div></aside></main></div><script type="module" src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Consensus incident command for DAOs" />
+    <title>CrisisSignal — Incident Command</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600;700&display=swap");
+      :root {
+        --acid: #ff5a1f;
+        --amber: #ffbd2e;
+        --ink: #11110f;
+        --paper: #f0eee7;
+        --steel: #c9c6bb;
+        --green: #21d07a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--ink);
+        color: var(--paper);
+        font-family: Inter, sans-serif;
+      }
+      .shell {
+        min-height: 100vh;
+        display: grid;
+        grid-template-rows: 58px 1fr;
+      }
+      .top {
+        display: grid;
+        grid-template-columns: 280px 1fr 220px;
+        border-bottom: 1px solid #45443e;
+      }
+      .brand {
+        padding: 16px 22px;
+        font: 19px Archivo Black;
+        letter-spacing: -0.04em;
+      }
+      .brand i {
+        font-style: normal;
+        color: var(--acid);
+      }
+      .mesh {
+        text-align: center;
+        padding: 19px;
+        font: 10px IBM Plex Mono;
+        letter-spacing: 0.15em;
+        color: #aaa89f;
+      }
+      .wallet {
+        border: 0;
+        border-left: 1px solid #45443e;
+        background: var(--acid);
+        color: #111;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 340px minmax(480px, 1fr) 390px;
+        min-height: 0;
+      }
+      .entry,
+      .dossier {
+        padding: 25px;
+        border-right: 1px solid #45443e;
+      }
+      .dossier {
+        border-right: 0;
+        border-left: 1px solid #45443e;
+        background: #181815;
+      }
+      .eyebrow {
+        font: 10px IBM Plex Mono;
+        color: var(--acid);
+        letter-spacing: 0.14em;
+      }
+      .entry h1 {
+        font: 38px/1 Archivo Black;
+        margin: 14px 0 25px;
+        text-transform: uppercase;
+      }
+      .step {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-top: 1px solid #45443e;
+        padding: 14px 0 8px;
+        font: 10px IBM Plex Mono;
+      }
+      .step b {
+        display: grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        border: 1px solid var(--acid);
+        border-radius: 50%;
+        color: var(--acid);
+      }
+      input,
+      textarea {
+        width: 100%;
+        border: 1px solid #3a3934;
+        background: #181815;
+        color: #f0eee7;
+        padding: 13px;
+        font: 13px/1.5 IBM Plex Mono;
+        outline: none;
+        margin-bottom: 10px;
+      }
+      textarea {
+        min-height: 115px;
+        resize: vertical;
+      }
+      input:focus,
+      textarea:focus {
+        border-color: var(--acid);
+      }
+      button.action {
+        width: 100%;
+        padding: 15px;
+        border: 0;
+        background: var(--acid);
+        font: 700 12px IBM Plex Mono;
+        cursor: pointer;
+        text-transform: uppercase;
+      }
+      .secondary {
+        background: transparent !important;
+        color: var(--amber);
+        border: 1px solid #5a5334 !important;
+        margin-top: 8px;
+      }
+      .status {
+        min-height: 45px;
+        margin-top: 12px;
+        font: 10px/1.5 IBM Plex Mono;
+        color: var(--amber);
+        white-space: pre-wrap;
+      }
+      .command {
+        position: relative;
+        overflow: hidden;
+        background-image:
+          linear-gradient(#292822 1px, transparent 1px),
+          linear-gradient(90deg, #292822 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+      .command:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at 50% 45%,
+          #ff5a1f18,
+          transparent 36%
+        );
+        pointer-events: none;
+      }
+      .maphead {
+        display: flex;
+        justify-content: space-between;
+        padding: 25px 30px;
+        font: 9px IBM Plex Mono;
+        color: #aaa89f;
+      }
+      .radar {
+        position: absolute;
+        left: 50%;
+        top: 44%;
+        width: 280px;
+        height: 280px;
+        transform: translate(-50%, -50%);
+        border: 1px solid #ff5a1f88;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 0 80px #ff5a1f16;
+      }
+      .radar:before,
+      .radar:after {
+        content: "";
+        position: absolute;
+        border: 1px solid #ff5a1f55;
+        border-radius: 50%;
+      }
+      .radar:before {
+        inset: 35px;
+      }
+      .radar:after {
+        inset: 75px;
+      }
+      .pulse {
+        width: 102px;
+        height: 102px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--acid);
+        color: #111;
+        text-align: center;
+        font: 10px/1.4 IBM Plex Mono;
+        z-index: 2;
+        box-shadow: 0 0 0 18px #ff5a1f16;
+      }
+      .node {
+        position: absolute;
+        padding: 9px 12px;
+        border: 1px solid #625f55;
+        background: #171714;
+        font: 9px IBM Plex Mono;
+      }
+      .n1 {
+        top: 24%;
+        left: 18%;
+      }
+      .n2 {
+        top: 22%;
+        right: 17%;
+      }
+      .n3 {
+        bottom: 26%;
+        left: 19%;
+      }
+      .n4 {
+        bottom: 24%;
+        right: 18%;
+      }
+      .metrics {
+        position: absolute;
+        bottom: 28px;
+        left: 30px;
+        right: 30px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border: 1px solid #45443e;
+        background: #111;
+      }
+      .metric {
+        padding: 14px;
+        border-right: 1px solid #45443e;
+        font: 9px IBM Plex Mono;
+        color: #999;
+      }
+      .metric:last-child {
+        border: 0;
+      }
+      .metric strong {
+        display: block;
+        color: #fff;
+        font-size: 23px;
+        margin-top: 6px;
+      }
+      .dossier h2 {
+        font: 18px Archivo Black;
+        text-transform: uppercase;
+      }
+      .ticket {
+        background: var(--paper);
+        color: #111;
+        padding: 24px;
+        margin-top: 20px;
+        min-height: 355px;
+        position: relative;
+      }
+      .ticket:before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -7px;
+        height: 8px;
+        background: repeating-linear-gradient(
+          90deg,
+          transparent 0 12px,
+          var(--paper) 12px 22px
+        );
+      }
+      .severity {
+        font: 48px Archivo Black;
+        color: var(--acid);
+        margin: 30px 0 5px;
+      }
+      .confidence {
+        font: 10px IBM Plex Mono;
+        color: #8c3d22;
+      }
+      .row {
+        border-top: 1px dashed #aaa;
+        margin-top: 20px;
+        padding-top: 13px;
+      }
+      .row label {
+        display: block;
+        font: 9px IBM Plex Mono;
+        color: #777;
+        margin-bottom: 7px;
+      }
+      .row p {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      .case {
+        font: 10px IBM Plex Mono;
+        color: #aaa;
+        margin-top: 18px;
+      }
+      .tabs {
+        display: flex;
+        gap: 6px;
+        margin-top: 14px;
+      }
+      .tabs button {
+        flex: 1;
+        background: #23231f;
+        border: 1px solid #45443e;
+        color: #ddd;
+        padding: 9px;
+        font: 9px IBM Plex Mono;
+        cursor: pointer;
+      }
+      @media (max-width: 1050px) {
+        .grid {
+          grid-template-columns: 330px 1fr;
+        }
+        .dossier {
+          grid-column: 1/-1;
+        }
+        .command {
+          min-height: 620px;
+        }
+      }
+      @media (max-width: 700px) {
+        .top {
+          grid-template-columns: 1fr 130px;
+        }
+        .mesh {
+          display: none;
+        }
+        .grid {
+          display: block;
+        }
+        .command {
+          height: 560px;
+        }
+        .entry,
+        .dossier {
+          border: 0;
+        }
+        .radar {
+          width: 230px;
+          height: 230px;
+        }
+        .node {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="top">
+        <div class="brand">CRISIS<i>/SIGNAL</i></div>
+        <div class="mesh">● VALIDATOR MESH · INCIDENT CHANNEL OPEN</div>
+        <button class="wallet" id="wallet">CONNECT WALLET</button>
+      </header>
+      <main class="grid">
+        <section class="entry">
+          <div class="eyebrow">NEW INCIDENT PACKET</div>
+          <h1>Sound the alarm.</h1>
+          <div class="step"><b>1</b>IDENTIFY INCIDENT</div>
+          <input id="incident-id" placeholder="INC-2026-014" /><input
+            id="title"
+            placeholder="Incident title"
+          />
+          <div class="step"><b>2</b>REPORT OBSERVATIONS</div>
+          <textarea
+            id="report"
+            placeholder="What happened, affected systems, scope, timestamps, known impact…"
+          ></textarea
+          ><button class="action" id="report-btn">Transmit for triage</button>
+          <div class="step"><b>3</b>ADD AUTHENTICATED EVIDENCE</div>
+          <input id="source-ref" placeholder="Source reference · SIEM-44" />
+          <textarea
+            id="evidence"
+            placeholder="New logs, scope changes, containment results…"
+          ></textarea
+          ><button class="action secondary" id="evidence-btn">
+            Re-open full dossier
+          </button>
+          <div class="step"><b>4</b>EXECUTE REQUIRED RESPONSE</div>
+          <textarea
+            id="response-proof"
+            placeholder="Proof that the required operational consequence was executed…"
+          ></textarea
+          ><button class="action secondary" id="ack-btn">
+            Record response execution
+          </button>
+          <div class="step"><b>5</b>AUTHORITY RESOLUTION</div>
+          <textarea
+            id="resolution"
+            placeholder="Document containment, recovery, and lessons learned…"
+          ></textarea
+          ><button class="action secondary" id="resolve-btn">
+            Close incident
+          </button>
+          <div class="status" id="status">
+            READY / awaiting signed incident packet
+          </div>
+        </section>
+        <section class="command">
+          <div class="maphead">
+            <span>CONSENSUS COMMAND MAP</span
+            ><span id="runbook">RUNBOOK / LOADING</span>
+          </div>
+          <div class="radar">
+            <div class="pulse">
+              <span id="radar-state">NO ACTIVE<br />INCIDENT</span>
+            </div>
+          </div>
+          <div class="node n1">01 · IMPACT</div>
+          <div class="node n2">02 · SCOPE</div>
+          <div class="node n3">03 · URGENCY</div>
+          <div class="node n4">04 · REVERSIBILITY</div>
+          <div class="metrics">
+            <div class="metric">
+              TOTAL INCIDENTS<strong id="total">0</strong>
+            </div>
+            <div class="metric">
+              CRITICAL ROUNDS<strong id="critical">0</strong>
+            </div>
+            <div class="metric">RESOLVED<strong id="resolved">0</strong></div>
+          </div>
+        </section>
+        <aside class="dossier">
+          <div class="eyebrow">OUTPUT / LATEST ROUND</div>
+          <h2>Incident dossier</h2>
+          <div class="ticket">
+            <small id="ticket-id">NO CASE</small>
+            <div class="severity" id="severity">STANDBY</div>
+            <div class="confidence" id="confidence">0 / 100 CONFIDENCE</div>
+            <div class="row">
+              <label>DOMAIN</label>
+              <p id="domain">—</p>
+            </div>
+            <div class="row">
+              <label>IMMEDIATE ACTION</label>
+              <p id="action">Awaiting validator triage.</p>
+            </div>
+            <div class="row">
+              <label>ENFORCED CONSEQUENCE</label>
+              <p id="consequence">—</p>
+            </div>
+            <div class="row">
+              <label>RATIONALE</label>
+              <p id="reason">No incident has been submitted.</p>
+            </div>
+          </div>
+          <div class="case" id="case-meta">On-chain lifecycle unavailable</div>
+          <div class="tabs">
+            <button id="refresh">REFRESH CHAIN</button
+            ><button id="copy">COPY CONTRACT</button>
+          </div>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

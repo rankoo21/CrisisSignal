@@ -9,34 +9,27 @@ DAO incident response is usually scattered across chat rooms and private documen
 ## Live deployment
 
 - Network: GenLayer Studionet
-- Contract: `0xBb95A6646fe1081653e5A8b8931b6f09893a41c7`
-- Deploy transaction: `0xba44ce374e6012a6e0aa969dbf7f00cdc1abbd20d8226160bb1ea5529561222a`
+- Contract: `0x05bAcedEb7e9edC161eeacC96e20f10B08ACba58`
+- Deploy transaction: `0x5a0dedfd2ee2761989b100183be8289d203e916562e12049427cff97b19b7be6`
 - Web app: https://crisis-signal-genlayer.vercel.app
 
 ## Real verified lifecycle
 
-The deployed contract was exercised end to end with incident `INC-2026-014`:
+Version 2 was exercised with clearly labeled synthetic data. `DEMO-INC-026` preserves two independently evaluated rounds and a complete accumulated dossier containing both `INITIAL_REPORT` and `EXERCISE-FORENSICS-026`. Each evidence item records its source reference and the authorized wallet that attested it. Validators explicitly cited both sources during round-two reassessment.
 
-1. A treasury signer exposure was reported and classified `CRITICAL` with 95% confidence.
-2. Forensic containment evidence was appended, producing a second independent assessment at 97% confidence.
-3. The incident was resolved after signer rotation, treasury pause, monitoring, and adoption of a disclosure-response policy.
-
-Accepted transactions:
-
-- Report: `0x9b7d6e11fb9b4effaabb92e67b8a184ecd393f0b42afb90ee0900038fd7866f0`
-- Reassess: `0x6c10d4759f5adc6c1204698a2f552f90ad96eff705b7cd256b4f6c79d0a02d64`
-- Resolve: `0x05ef3deb1891981547551563f1da382ea045b84753d7ee80d27f7f98b09dc6b7`
-
-Final on-chain state: `RESOLVED`, with two preserved triage rounds.
+`DEMO-INC-025` verified the consequence gate end to end: the contract assigned `STANDARD_MONITORING`, rejected direct closure until response execution was recorded, and then reached `RESOLVED` with both execution proof and resolution stored on-chain.
 
 ## Contract model
 
 The Intelligent Contract owns the complete decision lifecycle. The browser never fabricates severity or confidence.
 
-- `report_incident` creates a unique case and asks GenLayer validators to evaluate it against the stored runbook.
-- `add_evidence` appends case-specific evidence and creates a new immutable assessment round.
-- `resolve_incident` closes the case while preserving the full history.
-- Seven view methods expose the runbook, incident dossier, rounds, last ID, and live counters.
+- `set_trusted_reporter` lets only the incident authority authorize or revoke evidence wallets.
+- `report_incident` rejects permissionless callers and binds the initial report to its submitting wallet.
+- `add_evidence` requires a source reference, appends an authenticated entry, and reassesses the full accumulated dossier.
+- Every severity deterministically assigns an operational consequence from `STANDARD_MONITORING` through `EMERGENCY_HALT`.
+- `acknowledge_response` records execution proof for the latest round; new evidence invalidates older acknowledgements.
+- `resolve_incident` refuses closure until the latest required consequence has been executed.
+- View methods expose the runbook, full evidence dossier, incident, rounds, and counters.
 
 Consensus output is normalized into deterministic fields: severity, confidence, domain, action, and reason. This makes validator intelligence useful to both the contract state and the interface.
 
@@ -64,7 +57,7 @@ node --check site/app.js
 genvm-lint contract/crisis_signal.py
 ```
 
-The tests cover output parsing, normalization, confidence bounds, invalid model output, and severity handling.
+The tests cover output parsing, normalization, confidence bounds, severity-to-consequence mapping, wallet attribution, stable address keys, and full dossier accumulation.
 
 ## Structure
 
